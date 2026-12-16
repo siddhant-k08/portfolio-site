@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { flagships } from '../../data/site';
+
+export function getStaticPaths() {
+  return flagships.map((f, i) => ({
+    params: { slug: f.slug },
+    props: { f, next: flagships[(i + 1) % flagships.length] },
+  }));
+}
+const { f, next } = Astro.props;
+---
+<Base title={`${f.name} | Siddhant Kulkarni`} description={f.summary} path={`/work/${f.slug}/`}>
+  <article class="cs" style={`--cc:${f.color}`}>
+    <a class="back" href="/#work">&larr; All work</a>
+    <header class="cs-head">
+      <span class="k"><b>Flagship</b> {f.kind}</span>
+      <h1>{f.name}</h1>
+      <p class="lede">{f.caseStudy.lede}</p>
+      <div class="btns">
+        <a class="btn p" href={f.live.href} rel="noopener">{f.live.label} &nearr;</a>
+        <a class="btn" href={f.repo} rel="noopener">Repository &nearr;</a>
+      </div>
+    </header>
+    <div class="cs-media">
+      {f.media.type === 'browser' ? (
+        <div class="bf">
+          <div class="bar"><i></i><i></i><i></i><b>{f.media.url}</b></div>
+          <div class="shot"><Image src={f.media.src} alt={f.media.alt} loading="eager" fetchpriority="high" widths={[800, 1200, 1600]} sizes="(max-width: 1120px) 92vw, 1000px" /></div>
+        </div>
+      ) : (
+        <div class="phones">
+          {f.media.items.map((p) => <Image src={p.src} alt={p.alt} width={300} />)}
+        </div>
+      )}
+    </div>
+    <div class="cs-body">
+      {f.caseStudy.sections.map((s) => (
+        <section>
+          <h2>{s.h}</h2>
+          {s.p?.map((t) => <p>{t}</p>)}
+          {s.list && <ul>{s.list.map((t) => <li>{t}</li>)}</ul>}
+        </section>
+      ))}
+      <ul class="st">
+        {f.status.map((s) => <li><em class={s.kind}>{s.label}</em><span>{s.text}</span></li>)}
+      </ul>
+    </div>
+    <a class="next" href={`/work/${next.slug}/`}>
+      <small>Next</small>
+      <span>{next.name} &rarr;</span>
+    </a>
+  </article>
+</Base>
