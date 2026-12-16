@@ -5,12 +5,10 @@ import snapBuy from '../assets/snapcap-buy.webp';
 import snapSpotted from '../assets/snapcap-spotted.webp';
 
 export const site = {
-  name: 'Siddhant Kulkarni',
   handle: 'siddhant.kulkarni',
   title: 'Siddhant Kulkarni, agents that handle money and keys',
   description:
     'Siddhant Kulkarni builds agents that handle money and keys, then ships them. Surplus, Oddsville, SnapCap and open source work across Base, Hedera, Ethereum and Solana.',
-  url: 'https://portfolio-siddhant-kulkarnis-projects.vercel.app',
   email: 'kulkarni.sid0809@gmail.com',
   github: 'https://github.com/siddhant-k08',
   x: 'https://x.com/Siddhant8903',
@@ -207,14 +205,6 @@ export const flagships: Flagship[] = [
   },
 ];
 
-export const receipt = [
-  ['First mainnet sale', '27 Nov'],
-  ['Agents with own wallets', '6'],
-  ['Mainnet trades, test size', '2'],
-  ['Merged PRs, 8 repos', '11'],
-  ['Chains built on', '4'],
-] as const;
-
 export const prs = [
   ['scaffold-eth/create-eth-extensions', 3],
   ['1clawAI/1claw-cli', 2],
@@ -225,6 +215,17 @@ export const prs = [
   ['Stellar-Uzima/Uzima-Frontend', 1],
   ['BuidlGuidl/batch13.buidlguidl.com', 1],
 ] as const;
+
+export const prTotal = prs.reduce((a, [, n]) => a + n, 0);
+export const repoTotal = prs.length;
+
+export const receipt: [string, string][] = [
+  ['First mainnet sale', '27 Nov'],
+  ['Agents with own wallets', '6'],
+  ['Mainnet trades, test size', '2'],
+  [`Merged PRs, ${repoTotal} repos`, String(prTotal)],
+  ['Chains built on', '4'],
+];
 
 export const prShort: Record<string, string> = {
   'Stellopay/stellopay-frontend': 'Stellopay',

@@ -1,14 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import Flagship from '../components/Flagship.astro';
-import { flagships, receipt, prs, prShort, ecosystem, tiles } from '../data/site';
+import { flagships, receipt, prs, prShort, prTotal, ecosystem, tiles } from '../data/site';
 ---
 <Base>
   <section class="hero">
     <div>
       <h1>I build agents that handle <mark>money</mark> and keys. Then I ship&nbsp;them.</h1>
       <p class="lede">Smart contracts, agent backends and the apps on top. Recent work reads the market off your phone camera, sells research for USDC, and runs a town of AI residents who sell tips.</p>
-      <div class="btns"><a class="btn p" href="#work">See the work &darr;</a><a class="btn" href="#oss">11 merged PRs &rarr;</a></div>
+      <div class="btns"><a class="btn p" href="#work">See the work &darr;</a><a class="btn" href="#oss">{prTotal} merged PRs &rarr;</a></div>
     </div>
     <aside class="rc" aria-label="Summary receipt">
       <div class="dog sit" aria-hidden="true"></div>
@@ -53,7 +53,7 @@ import { flagships, receipt, prs, prShort, ecosystem, tiles } from '../data/site
         );
         return t.href
           ? <a class:list={['t', { m: 'mascot' in t }]} href={t.href} rel="noopener">{inner}</a>
-          : <div class:list={['t', { m: 'mascot' in t }]}>{inner}</div>;
+          : <div class:list={['t', 's', { m: 'mascot' in t }]}>{inner}</div>;
       })}
     </div>
   </section>
