@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import { Image } from 'astro:assets';
+import portrait from '../assets/siddhant.jpg';
 import { site } from '../data/site';
 
 interface Props { title?: string; description?: string; path?: string }
@@ -46,6 +48,10 @@ const og = new URL('/og.png', Astro.site).href;
       <main><slot /></main>
       <footer id="contact">
         <div>
+          <div class="me">
+            <Image src={portrait} alt="Portrait of Siddhant Kulkarni" width={96} height={96} densities={[1, 2]} />
+            <p><b>Siddhant Kulkarni</b><span>agents, contracts and the apps on top</span></p>
+          </div>
           <h2>Hiring, or building something strange?</h2>
           <p>Open to full-time roles and good side projects.</p>
           <div class="fb">
