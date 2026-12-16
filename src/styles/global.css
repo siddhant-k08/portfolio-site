@@ -38,3 +38,21 @@ h1 mark{background:var(--hl);color:#fff;padding:0 .1em;border-radius:4px;box-dec
 @media (hover:hover) and (pointer:fine){.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}}
 .btn:active{transform:translate(2px,2px) scale(.98);box-shadow:1px 1px 0 var(--ink);transition-duration:80ms}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--hl);outline-offset:3px}
+/* receipt */
+.rc{position:relative;background:var(--card);border:1.5px solid var(--ink);border-radius:4px;padding:22px 22px 26px;box-shadow:6px 6px 0 var(--ink);font:400 13px/1.9 "JetBrains Mono",monospace;margin-top:70px;transform:rotate(1.2deg);animation:print 900ms var(--e2) 200ms both}
+@keyframes print{from{clip-path:inset(-90px -24px 100% -24px)}to{clip-path:inset(-90px -24px -30px -24px)}}
+.rc .r,.rc .tot{animation:rise 360ms var(--e) both}.rc .r:nth-child(1){animation-delay:520ms}.rc .r:nth-child(2){animation-delay:580ms}.rc .r:nth-child(3){animation-delay:650ms}.rc .r:nth-child(4){animation-delay:700ms}.rc .r:nth-child(5){animation-delay:760ms}.rc .tot{animation-delay:860ms}
+.rc dd{font-variant-numeric:tabular-nums}
+.rc::after{content:"";position:absolute;left:-1.5px;right:-1.5px;bottom:-11px;height:11px;background:linear-gradient(-45deg,transparent 7px,var(--card) 0) 0 0/14px 11px,linear-gradient(45deg,transparent 7px,var(--card) 0) 0 0/14px 11px;filter:drop-shadow(0 1.5px 0 var(--ink))}
+.rc h2{font:600 12px "JetBrains Mono";letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px;color:var(--mut);display:flex;justify-content:space-between}
+.rc dl{margin:0}
+.rc .r{display:flex;justify-content:space-between;gap:14px;border-top:1.5px dashed var(--mut);padding-block:6px}
+.rc dt{color:var(--mut)}
+.rc dd{margin:0;font-weight:600;text-align:right}
+.rc .tot{border-top:1.5px solid var(--ink);margin-top:4px;padding-top:10px;font-weight:600;display:flex;justify-content:space-between}
+.dog{position:absolute;width:82px;height:80px;background:url(/minie/walk.png) 0 0/492px 80px no-repeat;image-rendering:pixelated;pointer-events:none}
+.sit{background-image:url(/minie/sit.png);background-size:328px 80px;right:22px;top:-76px;animation:sit 1.2s steps(4) infinite}
+@keyframes sit{to{background-position-x:-328px}}
+.walk{bottom:0;left:2%;animation:step .72s steps(6) infinite,roam 30s linear infinite}
+@keyframes step{to{background-position-x:-492px}}
+@keyframes roam{0%{left:1%;transform:scaleX(1)}49%{left:calc(99% - 82px);transform:scaleX(1)}50%{left:calc(99% - 82px);transform:scaleX(-1)}99%{left:1%;transform:scaleX(-1)}100%{left:1%;transform:scaleX(1)}}
