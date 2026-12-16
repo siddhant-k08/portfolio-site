@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import type { Flagship } from '../data/site';
+
+interface Props { media: Flagship['media']; widths?: number[]; sizes?: string; eager?: boolean }
+const { media, widths, sizes, eager = false } = Astro.props;
+const load = eager ? ({ loading: 'eager', fetchpriority: 'high' } as const) : {};
+---
+{media.type === 'browser' ? (
+  <div class="bf">
+    <div class="bar"><i></i><i></i><i></i><b>{media.url}</b></div>
+    <div class="shot"><Image src={media.src} alt={media.alt} widths={widths} sizes={sizes} {...load} /></div>
+  </div>
+) : (
+  <div class="phones">
+    {media.items.map((p) => <Image src={p.src} alt={p.alt} width={300} {...load} />)}
+  </div>
+)}
