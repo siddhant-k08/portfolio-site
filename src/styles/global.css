@@ -56,3 +56,7 @@ h1 mark{background:var(--hl);color:#fff;padding:0 .1em;border-radius:4px;box-dec
 .walk{bottom:0;left:2%;animation:step .72s steps(6) infinite,roam 30s linear infinite}
 @keyframes step{to{background-position-x:-492px}}
 @keyframes roam{0%{left:1%;transform:scaleX(1)}49%{left:calc(99% - 82px);transform:scaleX(1)}50%{left:calc(99% - 82px);transform:scaleX(-1)}99%{left:1%;transform:scaleX(-1)}100%{left:1%;transform:scaleX(1)}}
+/* section head */
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin:0 0 22px}
+.sh h2{font:700 clamp(28px,3.4vw,40px)/1 "Familjen Grotesk";letter-spacing:-.025em;margin:0}
+.sh span{font:500 13px "JetBrains Mono";color:var(--mut)}
