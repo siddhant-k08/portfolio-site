@@ -121,3 +121,15 @@ footer p{margin:0;color:var(--mut)}
 .fb{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 @media (hover:hover) and (pointer:fine){.ct a:hover{color:var(--hl-t)}}.ct a{transition:color 150ms ease}
 .ground{position:absolute;left:0;right:0;bottom:0;height:12px;background:repeating-linear-gradient(90deg,var(--ink) 0 14px,transparent 14px 28px);opacity:.9}
+@media (max-width:860px){
+ .hero,.case,.case.rev,.cred{grid-template-columns:1fr}
+ .case.rev .media{order:0;border-left:0}.media{border-right:0;border-bottom:1.5px solid var(--ink)}
+ .rc{margin-top:84px;transform:none}
+ .body{padding:22px 18px}
+}
+@media (max-width:600px){.nb{position:static;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}.nav{padding-block:14px}.hero{min-height:0;padding-block:24px 48px}}
+@media (max-width:640px){.also{grid-template-columns:1fr}}
+@media (max-width:480px){.st li{grid-template-columns:70px 1fr}.media{padding:18px}}
+@keyframes fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ct a span{transition:none}.sit,.walk,.t .mini,.t.m:hover .mini{animation:none}.hero>div>*,.rc .r,.rc .tot{animation:fade 200ms ease both}.rc{animation:none}.bf img,.phones img,.case,.btn,.t{transition:none}.case:hover,.case:hover .bf img,.case:hover .phones img{transform:none}html{scroll-behavior:auto}}
+
