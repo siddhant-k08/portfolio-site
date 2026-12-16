@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import type { Flagship } from '../data/site';
+interface Props { f: Flagship }
+const { f } = Astro.props;
+---
+<article class:list={['case', { rev: f.reverse }]} style={`--cc:${f.color}`}>
+  <div class="media">
+    {f.media.type === 'browser' ? (
+      <div class="bf">
+        <div class="bar"><i></i><i></i><i></i><b>{f.media.url}</b></div>
+        <div class="shot"><Image src={f.media.src} alt={f.media.alt} widths={[640, 960, 1200]} sizes="(max-width: 860px) 92vw, 620px" /></div>
+      </div>
+    ) : (
+      <div class="phones">
+        {f.media.items.map((p) => <Image src={p.src} alt={p.alt} width={300} />)}
+      </div>
+    )}
+  </div>
+  <div class="body">
+    <span class="k"><b>Flagship</b> {f.kind}</span>
+    <h2>{f.name}</h2>
+    <p class="d">{f.summary}</p>
+    <ul class="st">
+      {f.status.map((s) => <li><em class={s.kind}>{s.label}</em><span>{s.text}</span></li>)}
+    </ul>
+    <div class="chips">{f.chips.map((c) => <span>{c}</span>)}</div>
+    <div class="links">
+      <a class="btn p" href={`/work/${f.slug}/`}>Case study &rarr;</a>
+      <a class="btn" href={f.live.href} rel="noopener">{f.live.label} &nearr;</a>
+    </div>
+  </div>
+</article>
