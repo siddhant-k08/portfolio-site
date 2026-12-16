@@ -35,7 +35,7 @@ const og = new URL('/og.png', Astro.site).href;
           <a href="/#also">also built</a>
           <a href="#contact">contact</a>
           <span class="open"><i></i>open to full-time</span>
-          <button class="theme" type="button" aria-label="Switch color theme">
+          <button class="theme" type="button" aria-label="Dark mode">
             <svg class="moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" fill="currentColor"/></svg>
             <svg class="sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></g></svg>
           </button>
@@ -83,11 +83,12 @@ const og = new URL('/og.png', Astro.site).href;
           if (cur) map[cur].setAttribute('aria-current', 'true');
         }
         var tb = document.querySelector('.theme');
+        var root = document.documentElement;
+        tb.setAttribute('aria-pressed', String(root.getAttribute('data-theme') === 'dark'));
         tb.addEventListener('click', function () {
-          var root = document.documentElement;
-          var cur = root.getAttribute('data-theme') || 'light';
-          var next = cur === 'dark' ? 'light' : 'dark';
+          var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
           root.setAttribute('data-theme', next);
+          tb.setAttribute('aria-pressed', String(next === 'dark'));
           try { localStorage.setItem('theme', next); } catch (e) {}
         });
         addEventListener('scroll', sp, { passive: true });
