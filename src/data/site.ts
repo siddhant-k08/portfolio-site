@@ -38,6 +38,7 @@ export type Flagship = {
     sections: { h: string; p?: string[]; list?: string[] }[];
   };
 };
+
 export const flagships: Flagship[] = [
   {
     slug: 'snapcap',
@@ -96,7 +97,6 @@ export const flagships: Flagship[] = [
       ],
     },
   },
-
   {
     slug: 'surplus',
     name: 'Surplus',
@@ -152,7 +152,6 @@ export const flagships: Flagship[] = [
       ],
     },
   },
-
   {
     slug: 'oddsville',
     name: 'Oddsville',
@@ -232,3 +231,15 @@ export const prShort: Record<string, string> = {
   'Stellar-Uzima/Uzima-Frontend': 'Stellar-Uzima',
   'BuidlGuidl/batch13.buidlguidl.com': 'BuidlGuidl batch13',
 };
+
+export const ecosystem = [
+  { role: 'Web3 Developer, BuidlGuidl', meta: 'Jun 2024 to Apr 2026 · Graph x BuidlGuidl cohort' },
+  { role: 'Web3 Advocate, The Graph', meta: 'Nov 2023 to Oct 2024 · docs, talks, tutorials' },
+  { role: 'M.Sc. Blockchain Technology', meta: 'MIT World Peace University · 2024 to 2026' },
+];
+
+export const tiles = [
+  { name: 'OSS autopilot', text: 'Finds good web3 issues each morning and fixes the ones I pick.', tag: 'private repo', href: undefined },
+  { name: '1Claw MCP', text: 'Tools that fetch their API keys from a vault at call time.', tag: 'MCP', href: 'https://github.com/siddhant-k08/1claw-mcp' },
+  { name: 'Minie', text: 'The dog. Lives on your GNOME desktop.', tag: 'hover me', href: undefined, mascot: true },
+] as const;
