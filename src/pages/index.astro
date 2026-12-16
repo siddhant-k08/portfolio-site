@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import Flagship from '../components/Flagship.astro';
+import { flagships, receipt, prs, prShort, ecosystem, tiles } from '../data/site';
+---
+<Base>
+  <section class="hero">
+    <div>
+      <h1>I build agents that handle <mark>money</mark> and keys. Then I ship&nbsp;them.</h1>
+      <p class="lede">Smart contracts, agent backends and the apps on top. Recent work reads the market off your phone camera, sells research for USDC, and runs a town of AI residents who sell tips.</p>
+      <div class="btns"><a class="btn p" href="#work">See the work &darr;</a><a class="btn" href="#oss">11 merged PRs &rarr;</a></div>
+    </div>
+    <aside class="rc" aria-label="Summary receipt">
+      <div class="dog sit" aria-hidden="true"></div>
+      <h2><span>Receipt</span><span>2026</span></h2>
+      <dl>
+        {receipt.map(([k, v]) => <div class="r"><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+      <div class="tot"><span>Shipped</span><span>all of it</span></div>
+    </aside>
+  </section>
+
+  <section id="work">
+    {flagships.map((f) => <Flagship f={f} />)}
+  </section>
+
+  <section class="cred" id="oss">
+    <div class="box">
+      <h3>Merged into other people's repos</h3>
+      <div class="prs">
+        {prs.map(([repo, n]) => (
+          <a href={`https://github.com/${repo}/pulls?q=is%3Apr+author%3Asiddhant-k08+is%3Amerged`} rel="noopener">{prShort[repo] ?? repo} <b>{n}</b></a>
+        ))}
+      </div>
+    </div>
+    <div class="box">
+      <h3>Around the ecosystem</h3>
+      <ul>{ecosystem.map((e) => <li>{e.role}<span>{e.meta}</span></li>)}</ul>
+    </div>
+  </section>
+
+  <section id="also">
+    <div class="sh"><h2>Also built</h2></div>
+    <div class="also">
+      {tiles.map((t) => {
+        const inner = (
+          <>
+            {'mascot' in t && <div class="mini" aria-hidden="true"></div>}
+            <h3>{t.name}</h3>
+            <p>{t.text}</p>
+            <small>{t.tag}{t.href ? ' →' : ''}</small>
+          </>
+        );
+        return t.href
+          ? <a class:list={['t', { m: 'mascot' in t }]} href={t.href} rel="noopener">{inner}</a>
+          : <div class:list={['t', { m: 'mascot' in t }]}>{inner}</div>;
+      })}
+    </div>
+  </section>
+</Base>
