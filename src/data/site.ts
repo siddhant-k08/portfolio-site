@@ -207,3 +207,28 @@ export const flagships: Flagship[] = [
     },
   },
 ];
+
+export const receipt = [
+  ['First mainnet sale', '27 Nov'],
+  ['Agents with own wallets', '6'],
+  ['Mainnet trades, test size', '2'],
+  ['Merged PRs, 8 repos', '11'],
+  ['Chains built on', '4'],
+] as const;
+
+export const prs = [
+  ['scaffold-eth/create-eth-extensions', 3],
+  ['1clawAI/1claw-cli', 2],
+  ['graphprotocol/docs', 1],
+  ['monad-developers/kuru-terminal', 1],
+  ['monad-developers/scaffold-eth-monad', 1],
+  ['Stellopay/stellopay-frontend', 1],
+  ['Stellar-Uzima/Uzima-Frontend', 1],
+  ['BuidlGuidl/batch13.buidlguidl.com', 1],
+] as const;
+
+export const prShort: Record<string, string> = {
+  'Stellopay/stellopay-frontend': 'Stellopay',
+  'Stellar-Uzima/Uzima-Frontend': 'Stellar-Uzima',
+  'BuidlGuidl/batch13.buidlguidl.com': 'BuidlGuidl batch13',
+};
