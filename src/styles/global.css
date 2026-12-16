@@ -99,3 +99,14 @@ h1 mark{background:var(--hl);color:#fff;padding:0 .1em;border-radius:4px;box-dec
 @media (hover:hover) and (pointer:fine){.prs a:hover{background:var(--hl);color:#121417}.prs a:hover b{color:#121417}}
 .box ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:15px}
 .box li span{display:block;font:400 12px "JetBrains Mono";color:var(--mut)}
+/* also */
+.also{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:64px}
+.t{background:var(--card);border:1.5px solid var(--ink);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:6px;text-decoration:none;position:relative;min-height:150px;transition:transform 160ms var(--e),box-shadow 160ms var(--e);box-shadow:3px 3px 0 var(--ink)}
+@media (hover:hover) and (pointer:fine){.t:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}.t.m:hover .mini{background-image:url(/minie/play.png);background-size:574px 80px;animation:playstep .8s steps(7) infinite}}
+.t:active{transform:translate(2px,2px) scale(.985);box-shadow:1px 1px 0 var(--ink);transition-duration:80ms}
+@keyframes playstep{to{background-position-x:-574px}}
+.t h3{font:700 21px "Familjen Grotesk";margin:0;letter-spacing:-.02em}
+.t p{margin:0;color:var(--mut);font-size:14px}
+.t small{font:500 11px "JetBrains Mono";margin-top:auto;color:var(--hl-t)}
+.t .mini{position:absolute;right:14px;top:-74px;width:82px;height:80px;animation:sitidle 1s steps(6) infinite;background:url(/minie/idle.png) 0 0/492px 80px no-repeat}
+@keyframes sitidle{to{background-position-x:-492px}}
