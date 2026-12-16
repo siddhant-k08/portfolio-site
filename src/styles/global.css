@@ -6,3 +6,22 @@
 @import "@fontsource/jetbrains-mono/500.css";
 @import "@fontsource/jetbrains-mono/600.css";
 
+/* Layout: grid-paper desk. Hero left, ledger-receipt right. Three flagship cases, each with real screenshots and a Real / Testnet / Not status list. */
+:root{--paper:#f2f3ef;--grid:#e1e3dc;--ink:#121417;--mut:#5d636d;--card:#fff;--hl:#ff5a1f;--lime:#c9f25a;--sun:#ffd23f;--ok:#0d6a42;--hl-t:#c23c00;--ok-bg:#d9f3e4;--test:#8a5a00;--test-bg:#ffefc2;--no:#5d636d;--no-bg:#e6e8ec;--e:cubic-bezier(.23,1,.32,1);--e2:cubic-bezier(.77,0,.175,1)}
+:root[data-theme="dark"]{--paper:#0f1114;--grid:#1a1d22;--ink:#eef0f3;--mut:#9aa1ab;--card:#171a1f;--ok:#5fe0a0;--hl-t:#ff7a45;--ok-bg:#12301f;--test:#ffd36a;--test-bg:#33290a;--no:#9aa1ab;--no-bg:#23272e;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+section,article,footer{scroll-margin-top:84px}
+body{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font:400 16px/1.55 "Familjen Grotesk",system-ui,sans-serif;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0 0}
+.w{max-width:1120px;margin:0 auto}
+a{color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.nb{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px))) calc(-1 * max(16px,env(safe-area-inset-right,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));background:color-mix(in srgb,var(--paper) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1.5px solid transparent;transition:border-color 200ms ease}
+.nb.s{border-bottom-color:var(--ink)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:16px;font:500 13px "JetBrains Mono",monospace;flex-wrap:wrap;max-width:1120px;margin:0 auto}
+.nav nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.nav a{text-decoration:none;background:linear-gradient(var(--hl),var(--hl)) 0 100%/0 2px no-repeat;padding-bottom:2px;transition:background-size 200ms var(--e)}
+@media (hover:hover) and (pointer:fine){.nav a:hover{background-size:100% 2px}}
+.nav a[aria-current=true]{background-size:100% 2px}
+.open{display:inline-flex;gap:8px;align-items:center;border:1.5px solid var(--ink);border-radius:99px;padding:5px 12px;background:var(--card)}
+.open i{width:8px;height:8px;border-radius:50%;background:#1fc16b;box-shadow:0 0 0 3px rgba(31,193,107,.25)}
