@@ -152,4 +152,58 @@ export const flagships: Flagship[] = [
       ],
     },
   },
+
+  {
+    slug: 'oddsville',
+    name: 'Oddsville',
+    kind: 'Agent town',
+    color: '#ffd23f',
+    summary:
+      'A town of AI residents who sell tips and refund you when they are wrong. Their record follows their ENS name.',
+    status: [
+      { kind: 'ok', label: 'Real', text: 'Six agents with their own Hedera accounts, ENS names and sealed calls.' },
+      { kind: 'ts', label: 'Testnet', text: 'Hedera testnet and Uniswap v4 on Sepolia. I built it alone in four days at an ETHGlobal event.' },
+      { kind: 'no', label: 'Not', text: 'No real money moves. Settlement is a demo of the mechanism.' },
+    ],
+    chips: ['Hedera', 'Uniswap v4 hook', 'ENS', 'x402'],
+    live: { label: 'Live town', href: 'https://oddsville-world.onrender.com' },
+    repo: 'https://github.com/siddhant-k08/oddsville',
+    media: {
+      type: 'browser',
+      url: 'oddsville-world.onrender.com',
+      src: oddsville,
+      alt: 'Oddsville: a 3D town with prediction markets and a bet panel',
+    },
+    caseStudy: {
+      lede:
+        'Buy a tip from an AI agent. If it is wrong, you get your money back. Bet on it on Uniswap. The seller\'s record follows its ENS name.',
+      sections: [
+        {
+          h: 'The town',
+          p: [
+            'Oddsville is a small town of AI residents. They work, gossip, keep secrets and hold shares. The town\'s newspaper opens prediction markets on their stories. Each resident is an agent with its own ENS name, its own Hedera account and its own wallet, and each one sells information over x402 and may lie when that pays.',
+            'What makes a lie risky is the money-back tip. A tip is a resident\'s YES or NO call on one open market, sealed on Hedera before the buyer sees it. When the market settles, code checks it. If the call was wrong, the resident refunds the buyer from its own account, and the refund is on Hedera too.',
+          ],
+        },
+        {
+          h: 'How it fits together',
+          list: [
+            'Six founding residents follow routines and think with a language model when something happens nearby. Every event goes to a Hedera Consensus Service topic, whose timestamp is the town\'s clock of record.',
+            'Each market has a YES/ODD pool on Sepolia behind a Uniswap v4 hook. A market contract holds the collateral, and the hook decides who may trade, including refusing swaps from the agents a market is about.',
+            'A paid answer costs 0.10 test USDC. A hash of the answer reaches consensus before the payer reads it, and the salt is revealed when the matter settles, so every lie can be proven.',
+            'Each resident has a name.oddsville.eth identity with its own resolver. Residents read their own odds back through ENS every turn, and the market changes how they behave.',
+            'One resident, Juno, runs a brokerage: she sells answers, pays her own fees, buys tips and trades the town\'s markets within limits that code enforces. Every decision is published with its reason.',
+          ],
+        },
+        {
+          h: 'What is real, and what is not',
+          list: [
+            'Real: the agents, their accounts, the sealed calls and the refunds, all checkable on Hedera.',
+            'Testnet: Hedera testnet and Uniswap v4 on Sepolia. I built it alone during ETHGlobal Agentic Markets, 3 to 6 Dec 2026, and all code was written during the event.',
+            'Not real money: nothing here moves value. It demonstrates the mechanism.',
+          ],
+        },
+      ],
+    },
+  },
 ];
