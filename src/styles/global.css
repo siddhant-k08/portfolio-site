@@ -133,3 +133,22 @@ footer p{margin:0;color:var(--mut)}
 @keyframes fade{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.ct a span{transition:none}.sit,.walk,.t .mini,.t.m:hover .mini{animation:none}.hero>div>*,.rc .r,.rc .tot{animation:fade 200ms ease both}.rc{animation:none}.bf img,.phones img,.case,.btn,.t{transition:none}.case:hover,.case:hover .bf img,.case:hover .phones img{transform:none}html{scroll-behavior:auto}}
 
+/* ---------- case study pages ---------- */
+.home{text-decoration:none;background:none!important}
+.cs{padding-block:28px 40px}
+.back{display:inline-block;font:500 13px "JetBrains Mono",monospace;text-decoration:none;margin-bottom:28px;border-bottom:1.5px solid var(--ink)}
+.cs-head{display:flex;flex-direction:column;gap:16px;max-width:760px;margin-bottom:40px}
+.cs-head h1{margin:0}
+.cs-head .lede{margin:0}
+.cs-media{background:var(--cc);border:1.5px solid var(--ink);border-radius:8px;box-shadow:8px 8px 0 var(--ink);padding:32px;margin-bottom:56px;display:grid;place-items:center}
+.cs-media .phones img{max-width:240px}
+.cs-body{max-width:720px;display:grid;gap:36px}
+.cs-body h2{font:700 clamp(24px,3vw,32px)/1.1 "Familjen Grotesk";letter-spacing:-.02em;margin:0 0 12px}
+.cs-body p{margin:0 0 12px;font-size:17px;text-wrap:pretty}
+.cs-body section>ul{margin:0;padding-left:1.2em;display:grid;gap:10px;font-size:16.5px}
+.cs-body .st{padding:0}
+.next{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:72px;padding-block:22px;border-block:1.5px solid var(--ink);text-decoration:none;font:700 clamp(28px,4vw,44px)/1 "Familjen Grotesk";letter-spacing:-.03em;transition:color 150ms ease}
+.next small{font:500 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+@media (hover:hover) and (pointer:fine){.next:hover{color:var(--hl-t)}}
+@media (max-width:860px){.cs-media{padding:18px}}
+
