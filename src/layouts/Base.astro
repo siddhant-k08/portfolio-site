@@ -1,0 +1,98 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props { title?: string; description?: string; path?: string }
+const { title = site.title, description = site.description, path = '/' } = Astro.props;
+const canonical = new URL(path, Astro.site).href;
+const og = new URL('/og.png', Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <script is:inline>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f2f3ef" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <header class="nb">
+      <div class="nav">
+        <a class="home" href="/"><b>{site.handle}</b></a>
+        <nav aria-label="Primary">
+          <a href="/#work">work</a>
+          <a href="/#oss">open source</a>
+          <a href="/#also">also built</a>
+          <a href="#contact">contact</a>
+          <span class="open"><i></i>open to full-time</span>
+          <button class="theme" type="button" aria-label="Switch color theme">
+            <svg class="moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" fill="currentColor"/></svg>
+            <svg class="sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></g></svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <div class="w">
+      <main><slot /></main>
+      <footer id="contact">
+        <div>
+          <h2>Hiring, or building something strange?</h2>
+          <p>Open to full-time roles and good side projects.</p>
+          <div class="fb">
+            <a class="btn p" href={`mailto:${site.email}`}>Email me</a>
+            <a class="btn" href={site.github} rel="noopener">GitHub &nearr;</a>
+          </div>
+        </div>
+        <div class="ct">
+          <a href={`mailto:${site.email}`}>Email <span>{site.email}</span></a>
+          <a href={site.github} rel="noopener">GitHub <span>siddhant-k08</span></a>
+          <a href={site.x} rel="noopener">X <span>@Siddhant8903</span></a>
+          <a href={site.linkedin} rel="noopener">LinkedIn <span>siddhant-kulkarni</span></a>
+        </div>
+        <div class="ground"></div>
+        <div class="dog walk" aria-hidden="true"></div>
+      </footer>
+    </div>
+    <script is:inline>
+      (function () {
+        var nb = document.querySelector('.nb');
+        var links = [].slice.call(document.querySelectorAll('.nav nav a'));
+        var map = {};
+        links.forEach(function (a) {
+          var h = a.getAttribute('href').replace(/^\//, '');
+          if (h.charAt(0) === '#') map[h.slice(1)] = a;
+        });
+        function sp() {
+          nb.classList.toggle('s', scrollY > 8);
+          var cur = null;
+          Object.keys(map).forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el && el.getBoundingClientRect().top < innerHeight * 0.4) cur = id;
+          });
+          links.forEach(function (a) { a.removeAttribute('aria-current'); });
+          if (cur) map[cur].setAttribute('aria-current', 'true');
+        }
+        var tb = document.querySelector('.theme');
+        tb.addEventListener('click', function () {
+          var root = document.documentElement;
+          var cur = root.getAttribute('data-theme') || 'light';
+          var next = cur === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('theme', next); } catch (e) {}
+        });
+        addEventListener('scroll', sp, { passive: true });
+        sp();
+      })();
+    </script>
+  </body>
+</html>
