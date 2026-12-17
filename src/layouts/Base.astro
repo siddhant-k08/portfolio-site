@@ -76,6 +76,10 @@ const og = new URL('/og.png', Astro.site).href;
             <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="3" result="n" />
             <feDisplacementMap in="g" in2="n" scale="38" xChannelSelector="R" yChannelSelector="G" />
           </filter>
+          <filter id="ink-goo-lite" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+            <feGaussianBlur stdDeviation="5" in="SourceGraphic" result="b" />
+            <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11" />
+          </filter>
           <mask id="ink-m" maskUnits="userSpaceOnUse" x="0" y="0" width="1" height="1"><g filter="url(#ink-goo)" fill="#fff"></g></mask>
         </defs>
       </svg>
@@ -116,8 +120,9 @@ const og = new URL('/og.png', Astro.site).href;
           var w = innerWidth, h = innerHeight;
           var far = Math.hypot(Math.max(x, w - x), Math.max(y, h - y)) + 80;
           var m = document.getElementById('ink-m');
-          // shortcut: the noise filter is costly on huge or weak screens, so they get a plain circle.
-          var fancy = m && w * h < 3200000 && (navigator.hardwareConcurrency || 4) >= 4;
+          // Cost scales with device: weak or huge screens get a plain circle, phones a shorter, lighter ink.
+          var phone = w < 768 || matchMedia('(pointer: coarse)').matches;
+          var fancy = m && w * h < 3200000 && (navigator.hardwareConcurrency || 4) >= 4 && (navigator.deviceMemory || 4) >= 2;
           var vt = document.startViewTransition(apply);
           root.classList.add('ink');
           vt.finished.then(function () { root.classList.remove('ink'); }, function () { root.classList.remove('ink'); });
@@ -129,12 +134,13 @@ const og = new URL('/og.png', Astro.site).href;
               );
               return;
             }
-            var NS = 'http://www.w3.org/2000/svg', dur = 3800, k = far / 1300;
+            var NS = 'http://www.w3.org/2000/svg', dur = phone ? 1800 : 3800, k = far / 1300, n = phone ? 26 : 70;
             var g = m.querySelector('g'); g.textContent = '';
+            g.setAttribute('filter', 'url(#' + (phone ? 'ink-goo-lite' : 'ink-goo') + ')');
             m.setAttribute('width', w); m.setAttribute('height', h);
             var seed = 42, rnd = function () { return (seed = (seed * 16807) % 2147483647) / 2147483647; };
             var cs = [];
-            for (var i = 0; i < 70; i++) {
+            for (var i = 0; i < n; i++) {
               var a = rnd() * Math.PI * 2, d = Math.pow(rnd(), 0.7) * far * 0.82, c = document.createElementNS(NS, 'circle');
               g.appendChild(c);
               cs.push({ c: c, x: x + Math.cos(a) * d * 0.9, y: y + Math.sin(a) * d * 0.9, delay: d / far * 0.62 + rnd() * 0.06, R: (90 + rnd() * 190) * k, len: 0.38 });
@@ -143,9 +149,11 @@ const og = new URL('/og.png', Astro.site).href;
             cs.push({ c: mc, x: x, y: y, delay: 0, R: far * 1.05, len: 0.92 });
             // Keeps the transition alive for the full duration; the mask itself is driven below.
             var hold = root.animate({ opacity: [1, 1] }, { duration: dur, pseudoElement: '::view-transition-new(root)' });
-            var t0 = performance.now();
+            var t0 = performance.now(), frames = 0;
             (function step(now) {
               var t = Math.min(1, (now - t0) / dur);
+              // Too slow after 8 frames (over ~30ms each): drop the filter, plain overlapping discs are cheap.
+              if (++frames === 8 && (now - t0) / 8 > 30) g.removeAttribute('filter');
               cs.forEach(function (o) {
                 var p = Math.min(1, Math.max(0, (t - o.delay) / o.len));
                 o.c.setAttribute('cx', o.x); o.c.setAttribute('cy', o.y);
