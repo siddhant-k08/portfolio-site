@@ -169,3 +169,4 @@ footer p{margin:0;color:var(--mut)}
 .me p{margin:0;display:grid;gap:2px;font:500 13px/1.4 "JetBrains Mono",monospace;color:var(--mut)}
 .me b{color:var(--ink);font-weight:600}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.ink::view-transition-new(root){mask:url(#ink-m)}
