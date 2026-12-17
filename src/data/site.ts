@@ -205,7 +205,10 @@ export const flagships: Flagship[] = [
   },
 ];
 
-export const prs = [
+const ghUser = 'siddhant-k08';
+
+// Used when the GitHub API is unreachable or rate limited at build time.
+const prsFallback: [string, number][] = [
   ['scaffold-eth/create-eth-extensions', 3],
   ['1clawAI/1claw-cli', 2],
   ['graphprotocol/docs', 1],
@@ -214,7 +217,34 @@ export const prs = [
   ['Stellopay/stellopay-frontend', 1],
   ['Stellar-Uzima/Uzima-Frontend', 1],
   ['BuidlGuidl/batch13.buidlguidl.com', 1],
-] as const;
+];
+
+// Merged PRs in other people's repos, read from GitHub at build time.
+async function fetchPrs(): Promise<[string, number][]> {
+  const q = encodeURIComponent(`is:pr is:merged author:${ghUser} -user:${ghUser}`);
+  const headers: Record<string, string> = { Accept: 'application/vnd.github+json' };
+  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  try {
+    const counts = new Map<string, number>();
+    for (let page = 1; ; page++) {
+      const res = await fetch(`https://api.github.com/search/issues?q=${q}&per_page=100&page=${page}`, { headers });
+      if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+      const { items } = await res.json();
+      for (const i of items) {
+        const repo = i.repository_url.replace('https://api.github.com/repos/', '');
+        counts.set(repo, (counts.get(repo) ?? 0) + 1);
+      }
+      if (items.length < 100) break;
+    }
+    if (!counts.size) throw new Error('no PRs returned');
+    return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  } catch (e) {
+    console.warn(`PR stats: using fallback list (${(e as Error).message})`);
+    return prsFallback;
+  }
+}
+
+export const prs = await fetchPrs();
 
 export const prTotal = prs.reduce((a, [, n]) => a + n, 0);
 export const repoTotal = prs.length;
