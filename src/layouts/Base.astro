@@ -76,10 +76,6 @@ const og = new URL('/og.png', Astro.site).href;
             <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="3" result="n" />
             <feDisplacementMap in="g" in2="n" scale="38" xChannelSelector="R" yChannelSelector="G" />
           </filter>
-          <filter id="ink-goo-lite" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-            <feGaussianBlur stdDeviation="5" in="SourceGraphic" result="b" />
-            <feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -11" />
-          </filter>
           <mask id="ink-m" maskUnits="userSpaceOnUse" x="0" y="0" width="1" height="1"><g filter="url(#ink-goo)" fill="#fff"></g></mask>
         </defs>
       </svg>
@@ -134,9 +130,27 @@ const og = new URL('/og.png', Astro.site).href;
               );
               return;
             }
-            var NS = 'http://www.w3.org/2000/svg', dur = phone ? 1800 : 3800, k = far / 1300, n = phone ? 26 : 70;
+            if (phone) {
+              // Phones: one pre-drawn ink blob scaled up as a mask. The SVG filter would re-render every frame.
+              var cv = document.createElement('canvas'); cv.width = cv.height = 256;
+              var cx = cv.getContext('2d'); cx.beginPath();
+              for (var j = 0; j <= 120; j++) {
+                var an = j / 120 * 6.283, rr = 84 + 14 * Math.sin(an * 3 + 1) + 9 * Math.sin(an * 7 + 2) + 5 * Math.sin(an * 13);
+                cx[j ? 'lineTo' : 'moveTo'](128 + Math.cos(an) * rr, 128 + Math.sin(an) * rr);
+              }
+              cx.fill();
+              for (var q = 0; q < 16; q++) { cx.beginPath(); cx.arc(128 + Math.cos(q * 2.4) * (100 + q % 5 * 6), 128 + Math.sin(q * 2.4) * (100 + q % 5 * 6), 6 + q % 4 * 3, 0, 6.283); cx.fill(); }
+              var img = 'url(' + cv.toDataURL() + ')', sz = far * 4.2;
+              root.animate(
+                { maskImage: [img, img], maskRepeat: ['no-repeat', 'no-repeat'],
+                  maskPosition: [x + 'px ' + y + 'px', (x - sz / 2) + 'px ' + (y - sz / 2) + 'px'],
+                  maskSize: ['0px 0px', sz + 'px ' + sz + 'px'] },
+                { duration: 2000, easing: 'cubic-bezier(.4,.1,.3,1)', pseudoElement: '::view-transition-new(root)' }
+              );
+              return;
+            }
+            var NS = 'http://www.w3.org/2000/svg', dur = 3800, k = far / 1300, n = 70;
             var g = m.querySelector('g'); g.textContent = '';
-            g.setAttribute('filter', 'url(#' + (phone ? 'ink-goo-lite' : 'ink-goo') + ')');
             m.setAttribute('width', w); m.setAttribute('height', h);
             var seed = 42, rnd = function () { return (seed = (seed * 16807) % 2147483647) / 2147483647; };
             var cs = [];
